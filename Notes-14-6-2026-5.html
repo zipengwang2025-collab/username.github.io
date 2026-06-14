@@ -1,0 +1,265 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Full Screen Fake Hack with Random Choices</title>
+<style>
+  body {
+    margin: 0;
+    background-color: black;
+    color: #00ff00;
+    font-family: 'Courier New', Courier, monospace;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 {
+    margin: 10px;
+    font-size: 2em;
+    color: #ff0000;
+    text-align: center;
+  }
+  #console {
+    flex: 1;
+    width: 95%;
+    max-width: 1200px;
+    background-color: black;
+    border: 2px solid #00ff00;
+    padding: 20px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    margin-top: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+  }
+  #progressContainer {
+    width: 90%;
+    max-width: 1200px;
+    background-color: #333;
+    border: 1px solid #00ff00;
+    margin: 10px 0;
+    height: 20px;
+    border-radius: 5px;
+  }
+  #progressBar {
+    height: 100%;
+    width: 0%;
+    background-color: #00ff00;
+    border-radius: 5px;
+    transition: width 0.2s;
+  }
+  #choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  button {
+    background-color: #222;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    padding: 10px 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    min-width: 160px;
+  }
+  button:hover {
+    background-color: #00ff00;
+    color: black;
+  }
+</style>
+</head>
+<body>
+<h1>System Breach in Progress</h1>
+<div id="console"></div>
+<div id="progressContainer">
+  <div id="progressBar"></div>
+</div>
+<div id="choices"></div>
+
+<script>
+const consoleDiv = document.getElementById('console');
+const progressBar = document.getElementById('progressBar');
+const choicesDiv = document.getElementById('choices');
+
+// Define multiple choice sets
+const choicesSets = [
+  [
+    { text: 'Bypass Firewall', value: 'bypassFirewall' },
+    { text: 'Download & Delete Files', value: 'downloadAndDelete' },
+    { text: 'Encrypt Data & Cover Tracks', value: 'encryptAndCover' },
+    { text: 'Disable Security Protocols', value: 'disableProtocols' },
+    { text: 'Create Backdoor', value: 'createBackdoor' }
+  ],
+  [
+    { text: 'Disable Monitoring', value: 'disableProtocols' },
+    { text: 'Steal Passwords', value: 'downloadAndDelete' },
+    { text: 'Install Backdoor', value: 'createBackdoor' },
+    { text: 'Encrypt Files', value: 'encryptAndCover' },
+    { text: 'Shutdown System', value: 'exit' }
+  ],
+  [
+    { text: 'Access Admin Panel', value: 'bypassFirewall' },
+    { text: 'Exfiltrate Data', value: 'downloadAndDelete' },
+    { text: 'Hide Traces', value: 'encryptAndCover' },
+    { text: 'Disable Firewalls', value: 'disableProtocols' },
+    { text: 'Exit', value: 'exit' }
+  ],
+  [
+    { text: 'Create Multiple Backdoors', value: 'createBackdoor' },
+    { text: 'Download Critical Files', value: 'downloadAndDelete' },
+    { text: 'Cover All Tracks', value: 'encryptAndCover' },
+    { text: 'Disable All Security', value: 'disableProtocols' },
+    { text: 'Exit', value: 'exit' }
+  ]
+];
+
+const fakeLogs = {
+  initial: [
+    "Connecting to server 192.168.1.1...",
+    "Establishing secure connection...",
+    "Bypassing firewall...",
+    "Accessing mainframe..."
+  ],
+  options: [], // Will be filled dynamically
+  bypassFirewall: [
+    "Bypassing firewall...",
+    "Firewall bypass successful.",
+    "Extracting sensitive data...",
+    "Uploading logs...",
+    "Covering tracks..."
+  ],
+  downloadAndDelete: [
+    "Accessing file system...",
+    "Downloading confidential files...",
+    "Deleting original files...",
+    "Uploading data to remote server...",
+    "Covering tracks..."
+  ],
+  encryptAndCover: [
+    "Encrypting critical data...",
+    "Covering tracks...",
+    "Uploading encrypted backups...",
+    "Removing traces from logs...",
+    "Operation complete."
+  ],
+  disableProtocols: [
+    "Disabling security protocols...",
+    "Firewall disabled.",
+    "Disabling intrusion detection...",
+    "Shutting down monitoring systems...",
+    "Operation complete."
+  ],
+  createBackdoor: [
+    "Creating persistent backdoor...",
+    "Installing rootkit...",
+    "Establishing remote access...",
+    "Covering traces...",
+    "Operation complete."
+  ],
+  exitSequence: [
+    "Finalizing operations...",
+    "Disconnecting from server...",
+    "System breach complete."
+  ]
+};
+
+let logIndex = 0;
+let currentChoicesSet = [];
+
+// Function to append logs
+function addLog(line) {
+  consoleDiv.innerHTML += line + '\n';
+  consoleDiv.scrollTop = consoleDiv.scrollHeight;
+}
+
+// Function to simulate progress
+function fakeProgress(callback) {
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.random() * 8;
+    if (progress > 100) progress = 100;
+    progressBar.style.width = progress + '%';
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      callback();
+    }
+  }, 200);
+}
+
+// Function to run logs in sequence
+function runLogs(logs, callback) {
+  if (logIndex < logs.length) {
+    addLog(logs[logIndex]);
+    logIndex++;
+    setTimeout(() => runLogs(logs, callback), 500 + Math.random() * 300);
+  } else {
+    callback();
+  }
+}
+
+// Show main choices (randomized)
+function showMainChoices() {
+  choicesDiv.innerHTML = '';
+  // Pick a random set of 5 choices
+  currentChoicesSet = [];
+  const shuffledSets = [...choicesSets];
+  // Shuffle choicesSets array
+  for (let i = shuffledSets.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledSets[i], shuffledSets[j]] = [shuffledSets[j], shuffledSets[i]];
+  }
+  // Select first set
+  currentChoicesSet = shuffledSets[0];
+
+  // Create buttons
+  currentChoicesSet.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.innerText = opt.text;
+    btn.onclick = () => {
+      choicesDiv.innerHTML = '';
+      handleChoice(opt.value);
+    };
+    choicesDiv.appendChild(btn);
+  });
+}
+
+// Handle choice and run sequence
+function handleChoice(choice) {
+  logIndex = 0;
+  addLog(`\n--- ${currentChoicesSet.find(opt => opt.value===choice).text} ---\n`);
+  fakeProgress(() => {
+    runLogs(fakeLogs[choice], () => {
+      addLog("\nPress any key to return to main menu...");
+      document.addEventListener('keydown', () => {
+        startSequence();
+      }, {once:true});
+    });
+  });
+}
+
+// Start sequence
+function startSequence() {
+  logIndex = 0;
+  runLogs(fakeLogs.initial, () => {
+    showMainChoices();
+  });
+}
+
+// Initialize on load
+startSequence();
+
+</script>
+</body>
+</html></pre>
+        </body>
+    </html>
